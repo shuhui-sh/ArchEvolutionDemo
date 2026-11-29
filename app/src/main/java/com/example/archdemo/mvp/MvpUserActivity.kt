@@ -40,7 +40,7 @@ class MvpUserActivity : AppCompatActivity(), UserContract.View {
         binding.btnLoadFail.setOnClickListener { presenter.loadUser(UserRepository.FAIL_ID) }
         binding.btnLike.setOnClickListener { presenter.onLikeClicked() }
 
-        log("View", "onCreate 重新执行：新建了一个 Presenter，上一份数据已丢失")
+        log("[View]", "onCreate 重新执行：新建了一个 Presenter，上一份数据已丢失")
     }
 
     // ================== 以下全是无脑的 UI 渲染 ==================

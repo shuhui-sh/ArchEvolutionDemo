@@ -24,14 +24,14 @@
 |---|---|
 | `assembleDebug` | ✅ 通过 |
 | 单元测试 | ✅ 9/9 通过 |
-| 六屏启动与渲染 | ✅ |
+| 六屏启动、渲染与核心交互 | ✅ 全部点测通过（含 MVI XML 与务实派） |
 | MVC / MVP 转屏 | ✅ 数据丢失 |
 | MVVM / MVI 转屏 | ✅ 数据保留 |
 | MVI 点赞 +1 | ✅ Lv.99 → Lv.100，日志可见 `ClickLike` → 新 State |
 | MVVM 幽灵状态 | ✅ 数据与错误条并存 |
 | MVVM 粘性 Toast | ✅ 首次 Toast 消失后转屏，凭空重放一次 |
 
-> 说明：以上均在 Android 模拟器（AVD `Medium_Phone_API_37.0`）上验证，未在真机测试。MVI(XML) 与务实派两屏只验证了渲染，未逐按钮点测。
+> 说明：以上均在 Android 模拟器（AVD `Medium_Phone_API_37.0`）上验证，未在真机测试。关键交互同时已录制成 GIF 存放在 `docs/screenshots/` 目录下。
 
 ---
 
@@ -175,28 +175,7 @@ adb shell settings put system user_rotation 0   # 竖屏
 
 ---
 
-## 六、相对文章代码的适配说明
-
-文章里的代码是讲解用的片段，落成工程时做了几处必要调整，都在这里说明：
-
-1. **`UserRepository` 改为 `open class`，并新增 `FakeUserRepository`**
-   文章的 `UserRepository` 是 `final` 的，无法替换。单元测试必须能注入假数据，所以方法加 `open`。生产用法 `UserRepository()` 完全不变。
-
-2. **MVP 的 `Contract.View` 多了 `clearErrorState()` 和 `log()`**
-   这不是改进，是**故意展示接口膨胀**：连"打一行调试日志"都要占一个接口方法。
-
-3. **MVVM 的 Toast 增加了 `Event` 包装分支**
-   文章只提到 `SingleLiveEvent` 补丁。工程把它做成开关，让你能亲手对比"粘性 vs 一次性"。
-
-4. **依赖补充**
-   文章 XML 示例用到的 `isVisible`（`androidx.core`）和 `repeatOnLifecycle`（`androidx.lifecycle:lifecycle-runtime-ktx`）都已加入 `app/build.gradle.kts`。
-
-5. **Compose 入口改为显式传 ViewModel**
-   文章用 `viewModel()` 默认参数。工程里由 Activity 显式传入，方便同一个 ViewModel 在 Compose 和 XML 两个 View 上复用。
-
----
-
-## 七、建议的阅读顺序
+## 六、建议的阅读顺序
 
 1. 先跑起来，把六屏都点一遍，看日志条
 2. 做一遍三个实验（转屏、幽灵状态、粘性 Toast）

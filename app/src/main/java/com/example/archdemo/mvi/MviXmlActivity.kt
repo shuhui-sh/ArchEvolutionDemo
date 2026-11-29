@@ -11,9 +11,11 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import com.example.archdemo.common.UserRepository
 import com.example.archdemo.databinding.ActivityUserBinding
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * ⑤ MVI 的 XML 版本：证明「不用 Compose 也能 MVI」。
@@ -84,12 +86,14 @@ class MviXmlActivity : AppCompatActivity() {
                         }
                 }
 
-                // 一次性副作用：Channel 保证只消费一次
+                // 一次性副作用：Channel 保证只消费一次，Main.immediate 避免配置变更瞬间丢事件
                 launch {
-                    viewModel.uiEffect.collect { effect ->
-                        when (effect) {
-                            is UserUiEffect.ShowToast ->
-                                Toast.makeText(this@MviXmlActivity, effect.message, Toast.LENGTH_SHORT).show()
+                    withContext(Dispatchers.Main.immediate) {
+                        viewModel.uiEffect.collect { effect ->
+                            when (effect) {
+                                is UserUiEffect.ShowToast ->
+                                    Toast.makeText(this@MviXmlActivity, effect.message, Toast.LENGTH_SHORT).show()
+                            }
                         }
                     }
                 }

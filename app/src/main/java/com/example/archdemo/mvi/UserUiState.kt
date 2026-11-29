@@ -6,8 +6,8 @@ import com.example.archdemo.common.User
  * MVI 的 Model：整个页面在某一时刻的唯一、不可变状态快照。
  *
  * 注意和 MVVM 的区别：这里没有四份独立的变量，
- * 而是把所有 UI 需要的信息收进一个 data class。
- * 于是「加载中又报错」这种非法组合，从类型上就不可能被表达出来。
+ * 而是把所有 UI 需要的信息收进一个不可变 data class。
+ * 每次状态演进通过单次 copy() 原子产出，大幅压缩「数据已加载却仍挂着错误条」这类幽灵状态的空间。
  */
 data class UserUiState(
     val isLoading: Boolean = false,
