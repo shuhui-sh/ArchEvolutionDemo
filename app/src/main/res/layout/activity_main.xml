@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Android 架构演进 · 配套工程"
+            android:textSize="22sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:layout_marginBottom="16dp"
+            android:text="同一个业务（加载用户 + 点赞升级），六种实现。挨个点开对比，差异只在架构本身。"
+            android:textColor="#666666"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/btnMvc"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="① MVC —— Activity 既当 View 又当 Controller" />
+
+        <Button
+            android:id="@+id/btnMvp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="② MVP —— Contract 契约 + Presenter" />
+
+        <Button
+            android:id="@+id/btnMvvm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="③ MVVM —— 散装 LiveData + 故障演示开关" />
+
+        <Button
+            android:id="@+id/btnMviCompose"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="④ MVI（Compose）—— 单一 State + 单向数据流" />
+
+        <Button
+            android:id="@+id/btnMviXml"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⑤ MVI（XML）—— 同一状态机 + 状态切片" />
+
+        <Button
+            android:id="@+id/btnPragmatic"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="⑥ 务实派 —— StateFlow 收敛 + 语义方法直调" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="提示：每页底部都有一条「状态流日志」，操作时盯着它看，能看到数据是怎么流动的。"
+            android:textColor="#999999"
+            android:textSize="12sp" />
+    </LinearLayout>
+</ScrollView>

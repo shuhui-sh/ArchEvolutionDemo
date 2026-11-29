@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application
+        android:allowBackup="false"
+        android:label="@string/app_name"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.ArchEvolutionDemo">
+
+        <activity
+            android:name=".MainActivity"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <!-- ① MVC -->
+        <activity android:name=".mvc.MvcUserActivity" />
+        <!-- ② MVP -->
+        <activity android:name=".mvp.MvpUserActivity" />
+        <!-- ③ MVVM -->
+        <activity android:name=".mvvm.MvvmUserActivity" />
+        <!-- ④ MVI（Compose） -->
+        <activity
+            android:name=".mvi.MviComposeActivity"
+            android:theme="@style/Theme.ArchEvolutionDemo" />
+        <!-- ⑤ MVI（XML） -->
+        <activity android:name=".mvi.MviXmlActivity" />
+        <!-- ⑥ 务实派：StateFlow 收敛 + 语义方法 -->
+        <activity
+            android:name=".pragmatic.PragmaticActivity"
+            android:theme="@style/Theme.ArchEvolutionDemo" />
+
+    </application>
+
+</manifest>
